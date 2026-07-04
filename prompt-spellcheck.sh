@@ -36,10 +36,13 @@ input=$(cat)
 prompt=$(printf '%s' "$input" | jq -r '.prompt_text // .prompt // empty' 2>/dev/null)
 [ -z "$prompt" ] && exit 0
 
-# Skip what we shouldn't touch: slash-commands, ! bypass, code fences, tiny prompts.
+# Skip what we shouldn't touch: slash-commands, ! bypass, code fences, tiny prompts,
+# and channel messages — machine-to-machine <channel …>…</channel> payloads (e.g. from
+# parley), which are structured data, not prose to proofread.
 case "$prompt" in
-  /*|!*)   exit 0 ;;
-  *'```'*) exit 0 ;;
+  /*|!*)                     exit 0 ;;
+  '<channel '*|'<channel>'*) exit 0 ;;
+  *'```'*)                   exit 0 ;;
 esac
 [ "$(printf '%s' "$prompt" | wc -w)" -lt 3 ] && exit 0
 
