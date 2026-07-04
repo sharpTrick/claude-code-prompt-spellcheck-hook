@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="300" viewBox="0 0 780 300" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14">
+  <rect x="0" y="0" width="780" height="300" rx="10" fill="#1e1e2e"/>
+  <!-- title bar -->
+  <circle cx="22" cy="20" r="6" fill="#f38ba8"/>
+  <circle cx="42" cy="20" r="6" fill="#f9e2af"/>
+  <circle cx="62" cy="20" r="6" fill="#a6e3a1"/>
+  <text x="390" y="25" text-anchor="middle" fill="#6c7086">prompt-spellcheck.sh — Claude Code hook</text>
+  <line x1="0" y1="40" x2="780" y2="40" stroke="#313244" stroke-width="1"/>
+  <!-- body -->
+  <text xml:space="preserve">
+    <tspan x="24" y="78"><tspan fill="#cba6f7">❯ </tspan><tspan fill="#cdd6f4">Both please. Her is a bad promp.</tspan></tspan>
+    <tspan x="24" y="126" fill="#cdd6f4">✍  Spelling/grammar fix — corrected text copied to your clipboard:</tspan>
+    <tspan x="24" y="174" xml:space="preserve"><tspan fill="#cdd6f4">    Both please. </tspan><tspan fill="#f38ba8">[-Her-]</tspan><tspan fill="#a6e3a1">{+Here+}</tspan><tspan fill="#cdd6f4"> is a bad </tspan><tspan fill="#f38ba8">[-promp.-]</tspan><tspan fill="#a6e3a1">{+prompt.+}</tspan></tspan>
+    <tspan x="24" y="222" fill="#a6adc8">→ Paste (Ctrl-Shift-V) &amp; send to accept, or press ↑ then Enter to keep it.</tspan>
+  </text>
+</svg>

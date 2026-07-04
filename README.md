@@ -4,13 +4,7 @@ A **fix-before-send** spelling & grammar checker for [Claude Code](https://claud
 
 When you submit a prompt with a typo, the hook quietly proofreads it with a cheap model (**Haiku**), and if there's a real fix it **blocks the send**, shows you a word diff, and drops the corrected text on your clipboard. Accept it by pasting, or keep your original with a single up-arrow. Your main model never sees the typo — and never spends context or tokens on the correction.
 
-```
-✍  Spelling/grammar fix — corrected text copied to your clipboard:
-
-    I [-hav-]{+have+} [-a-]{+an+} idea for [-teh-]{+the+} parser
-
-→ Paste (Ctrl-Shift-V) & send to accept, or press ↑ (up arrow) then Enter to keep your original.
-```
+![Demo: the hook catching a typo, showing a red/green word diff, and copying the fix to the clipboard](assets/demo.svg)
 
 Additions are shown green as `{+added+}`, removals red as `[-removed-]`. The bracket markers keep the diff legible even where ANSI colors get stripped.
 
