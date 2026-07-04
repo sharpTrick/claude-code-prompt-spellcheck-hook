@@ -20,6 +20,8 @@ Most "grammar in Claude Code" setups `echo` an instruction so the **foreground m
 
 It also skips things it shouldn't touch: slash-commands, `!` bypass lines, prompts containing code fences, very short prompts (< 3 words), and long prompts (> 1024 chars, almost always pasted content).
 
+For a full survey of related tools — inline grammar-feedback hooks, prompt improvers, on-demand proofreading skills, and prompt templates — and exactly how this differs from each, see **[COMPARISON.md](COMPARISON.md)**.
+
 ## Requirements
 
 - **Claude Code** with the `claude` CLI on your `PATH` (the hook reuses your existing login — no API key needed)
