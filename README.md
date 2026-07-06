@@ -18,7 +18,7 @@ Most "grammar in Claude Code" setups `echo` an instruction so the **foreground m
 - **You stay in control.** Nothing is auto-sent. Accept by paste, keep by up-arrow.
 - **Fails open.** Any error, missing dependency, or timeout lets your prompt through untouched. It will never block you from prompting.
 
-It also skips things it shouldn't touch: slash-commands, `!` bypass lines, prompts containing code fences, very short prompts (< 3 words), and long prompts (> 1024 chars, almost always pasted content).
+It also skips things it shouldn't touch: anything that starts with a symbol rather than human prose — slash-commands, `!` bypass lines, and machine-to-machine payloads like `<channel …>` or `[HEARTBEAT …]` agent/cron ticks (real prose starts with a letter or digit) — plus prompts containing code fences, very short prompts (< 3 words), and long prompts (> 1024 chars, almost always pasted content).
 
 For a full survey of related tools — inline grammar-feedback hooks, prompt improvers, on-demand proofreading skills, and prompt templates — and exactly how this differs from each, see **[COMPARISON.md](COMPARISON.md)**.
 

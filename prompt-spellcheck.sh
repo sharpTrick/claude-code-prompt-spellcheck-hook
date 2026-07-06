@@ -36,13 +36,16 @@ input=$(cat)
 prompt=$(printf '%s' "$input" | jq -r '.prompt_text // .prompt // empty' 2>/dev/null)
 [ -z "$prompt" ] && exit 0
 
-# Skip what we shouldn't touch: slash-commands, ! bypass, code fences, tiny prompts,
-# and channel messages — machine-to-machine <channel …>…</channel> payloads (e.g. from
-# parley), which are structured data, not prose to proofread.
+# Skip anything that isn't a human typing prose to proofread. The tell: a prompt that
+# begins with an ASCII symbol. Real prose starts with a letter or digit; a leading
+# punctuation char means it was emitted by tooling, not typed at the prompt box —
+# slash-commands (/foo), ! bypass lines, machine-to-machine <channel …>…</channel>
+# payloads (e.g. from parley), [HEARTBEAT …] cron/agent ticks, JSON/markup, and so on.
+# So we pass any punctuation-leading prompt straight through. Also skip fenced code or
+# logs pasted anywhere in the prompt.
 case "$prompt" in
-  /*|!*)                     exit 0 ;;
-  '<channel '*|'<channel>'*) exit 0 ;;
-  *'```'*)                   exit 0 ;;
+  [[:punct:]]*) exit 0 ;;   # /foo, !bypass, [HEARTBEAT…], <channel…>, {json…}, etc.
+  *'```'*)      exit 0 ;;   # fenced code or logs pasted anywhere in the prompt
 esac
 [ "$(printf '%s' "$prompt" | wc -w)" -lt 3 ] && exit 0
 
